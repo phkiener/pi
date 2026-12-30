@@ -14,3 +14,16 @@ run-pi continue <session>
 ```
 
 Continues a previously created session. `session` is the session identifier presented during a previous run.
+
+## Requirements
+
+- `docker` and `git` in `$PATH`
+- (for now) the image `phkiener/pi:latest`
+    - run `docker -f build/Dockerfile . -t phkiener/pi:latest` from the repo root
+
+## Next steps
+
+- Support `XDG_WHATEVER_DIR` instead of hardcoding `~/.runpi` as directory
+- Dump model setup into `~/.runpi/` somewhere and bind-mount it instead of baking it into the docker image
+- Publish docker image to repository
+- Some sort of cleanup I guess...?
