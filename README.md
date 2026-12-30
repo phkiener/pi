@@ -25,5 +25,6 @@ Continues a previously created session. `session` is the session identifier pres
 
 - Support `XDG_WHATEVER_DIR` instead of hardcoding `~/.runpi` as directory
 - Dump model setup into `~/.runpi/` somewhere and bind-mount it instead of baking it into the docker image
-- Publish docker image to repository
+- Publish docker image to repository via workflow
 - Some sort of cleanup I guess...?
+- Pack as tool and AOT compile it via workflow
