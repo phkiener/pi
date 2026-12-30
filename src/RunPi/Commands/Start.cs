@@ -27,6 +27,8 @@ public sealed class Start(SessionManager sessionManager) : AsyncCommand<StartOpt
         var baseBranch = await DetermineBaseBranchAsync(settings, cancellationToken);
         var sessionId = await sessionManager.CreateAsync(settings.Repository, baseBranch, settings.BranchName, cancellationToken);
 
+        await sessionManager.RunSessionAsync(sessionId, cancellationToken);
+
         Console.WriteLine($"To continue, execute: runpi continue {sessionId}");
         return 0;
     }

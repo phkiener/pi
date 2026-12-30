@@ -1,8 +1,21 @@
 <Solution>
   <Folder Name="/Additional Items/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
     <File Path=".gitignore" />
+    <File Path="global.json" />
     <File Path="LICENSE.txt" />
+    <File Path="NuGet.config" />
     <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Agent/">
+    <File Path="agent/APPEND_SYSTEM.md" />
+    <File Path="agent/models.json" />
+    <File Path="agent/settings.json" />
+  </Folder>
+  <Folder Name="/Agent/Build/">
+    <File Path="build/Dockerfile" />
   </Folder>
   <Project Path="src/RunPi/RunPi.csproj" />
 </Solution>

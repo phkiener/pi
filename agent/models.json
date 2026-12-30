@@ -1,8 +1,8 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "llama.cpp": {
-      "name": "llama.cpp",
+    "local": {
+      "name": "local",
       "api": "openai-completions",
       "baseUrl": "http://host.docker.internal:9931",
       "apiKey": "unused",

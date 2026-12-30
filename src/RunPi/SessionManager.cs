@@ -23,7 +23,8 @@ public readonly record struct SessionId(Guid Value)
 
 public sealed class SessionManager
 {
-    private static readonly string baseSessionPath = Path.Combine(Path.GetTempPath(), "runpi");
+    private const string imageName = "phkiener/pi:latest";
+    private static readonly string baseSessionPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".runpi");
 
     public async Task<SessionId> CreateAsync(string repositoryPath, string baseBranch, string branchName, CancellationToken cancellationToken = default)
     {
@@ -59,11 +60,12 @@ public sealed class SessionManager
         }
 
         var path = await GetPathAsync(sessionId, cancellationToken);
+        if (path is null)
+        {
+            throw new ArgumentException($"Session {sessionId} does not exist.");
+        }
 
-        // TODO: Image should be prebuilt I guess? What should I mount?
-        // TODO: docker run --rm -it --name "runpi-{sessionId}" -v {path}:/workspace {image}
-
-        throw new NotImplementedException();
+        await Docker.RunContainerAsync(imageName, $"runpi-{sessionId}", [$"type=bind,src={path},dst=/workspace"], cancellationToken);
     }
 
     public Task<string?> GetPathAsync(string session, CancellationToken cancellationToken = default)

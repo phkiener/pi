@@ -10,10 +10,11 @@ public sealed class ContinueOptions : CommandSettings
     public required string SessionId { get; set; }
 }
 
-public sealed class Continue : AsyncCommand<ContinueOptions>
+public sealed class Continue(SessionManager sessionManager) : AsyncCommand<ContinueOptions>
 {
-    public override Task<int> ExecuteAsync(CommandContext context, ContinueOptions settings, CancellationToken cancellationToken)
+    public override async Task<int> ExecuteAsync(CommandContext context, ContinueOptions settings, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        await sessionManager.RunSessionAsync(settings.SessionId, cancellationToken);
+        return 0;
     }
 }
