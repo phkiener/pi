@@ -1,21 +1,21 @@
 # pi in a pod
 
-```sh
-run-pi.cs
-```
-
-Runs a preconfigured pi-session in the current working directory, mounted inside a docker container.
 It's very opinionated, tailored to my taste. I'll see if I keep using it.
 
-## Installation
-
-Clone the repo and you're ready to go. You'll probably want to add a symlink:
-
 ```sh
-ln -s /path/to/repo/run-pi.cs ~/.local/bin/run-pi.cs
+run-pi new [--from base] [--repository repo] <branch>
 ```
 
-## Usage
+Runs a preconfigured pi session in a new worktree for `branch`, based on master/main or `base` if given,
+for the current repository or `repo` if given.
 
-Only a single argument is supported: `--force-build` forces a rebuild of the container. Use this
-when a new version of pi is released.
+```sh
+run-pi continue <session>
+```
+
+Continues a previously created session. `session` is the session identifier presented during a previous run.
+
+### Notes
+
+The worktree(s) are created in `/tmp/runpi/<session>`, which means they will *not* persist. You can run
+`git worktree prune` to trim the deleted sessions from the original repo.
