@@ -5,7 +5,8 @@
   "compaction.enabled": true,
   "compaction.reserveTokens": 8192,
   "defaultProvider": "llama.cpp",
-  "defaultModel": "unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M",
+  "defaultModel": "ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M",
+  "defaultThinkingLevel": "low",
   "enableInstallTelemetry": false,
   "enableAnalytics": false
 }

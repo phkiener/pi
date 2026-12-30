@@ -4,6 +4,18 @@ public readonly record struct SessionId(Guid Value)
 {
     public static SessionId Create() => new(Guid.NewGuid());
 
+    public static bool TryParse(string value, out SessionId id)
+    {
+        if (Guid.TryParseExact(value, "N", out var guid))
+        {
+            id = new SessionId(guid);
+            return true;
+        }
+
+        id = default;
+        return false;
+    }
+
     public override string ToString() => this;
 
     public static implicit operator string(SessionId id) => id.Value.ToString("N");
@@ -39,16 +51,35 @@ public sealed class SessionManager
         return sessionId;
     }
 
-    public Task<string?> GetPathAsync(string sessionId, CancellationToken cancellationToken = default)
+    public async Task RunSessionAsync(string session, CancellationToken cancellationToken = default)
+    {
+        if (!SessionId.TryParse(session, out var sessionId))
+        {
+            throw new ArgumentException($"{session} is not a valid session identifier.");
+        }
+
+        var path = await GetPathAsync(sessionId, cancellationToken);
+
+        // TODO: Image should be prebuilt I guess? What should I mount?
+        // TODO: docker run --rm -it --name "runpi-{sessionId}" -v {path}:/workspace {image}
+
+        throw new NotImplementedException();
+    }
+
+    public Task<string?> GetPathAsync(string session, CancellationToken cancellationToken = default)
+    {
+        return SessionId.TryParse(session, out var sessionId)
+            ? GetPathAsync(sessionId, cancellationToken)
+            : throw new ArgumentException($"{session} is not a valid session identifier.");
+    }
+
+    private Task<string?> GetPathAsync(SessionId sessionId, CancellationToken cancellationToken = default)
     {
         _ = cancellationToken;
 
         var expectedPath = Path.Combine(baseSessionPath, sessionId);
-        if (Directory.Exists(expectedPath))
-        {
-            return Task.FromResult<string?>(expectedPath);
-        }
-
-        return Task.FromResult<string?>(null);
+        return Directory.Exists(expectedPath)
+            ? Task.FromResult<string?>(expectedPath)
+            : Task.FromResult<string?>(null);
     }
 }

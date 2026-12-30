@@ -8,9 +8,9 @@
       "apiKey": "unused",
       "models": [
         {
-          "id": "unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M",
-          "name": "Qwen 3.6",
-          "contextWindow": 262144
+          "id": "ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M",
+          "name": "Qwen 4",
+          "contextWindow": 262144,
         }
       ]
     }
