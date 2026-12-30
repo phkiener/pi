@@ -1,4 +1,5 @@
 #!/usr/bin/env -S dotnet --
+#:package LibGit2Sharp@0.32.0
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 

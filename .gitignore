@@ -1,10 +1,16 @@
+# Build output
+[bB]in/
+[oO]bj/
+[pP]ublish/
+[pP]ackages/
+[tT]est[rR]esults/
+
 # IDEs
-.idea/
 .vs/
 .vscode/
+.idea/
 
-# User files
-.env
+# User-specific files
 *.user
+*.DS_STORE
 *.*~
-.DS_Store
